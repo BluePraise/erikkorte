@@ -6,8 +6,10 @@
  */
 
 
-// Banner image is set via Featured Image in the page editor.
-$banner_image = get_the_post_thumbnail_url(get_the_ID(), 'full');
+// Banner image: explicit 'image' arg wins, otherwise the Featured Image of the page.
+$banner_image = !empty($args['image'])
+    ? $args['image']
+    : get_the_post_thumbnail_url(get_the_ID(), 'full');
 
 $banner_title = isset($args['title']) ? $args['title'] : get_the_title();
 ?>
