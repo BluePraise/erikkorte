@@ -150,6 +150,8 @@
     min-height: 350px;
     padding: 0 !important;
     background-position: center;
+    background-size: cover;
+    background-repeat: no-repeat;
     background-color: var(--theme-color-4);
     position: relative;
     z-index: 2;
