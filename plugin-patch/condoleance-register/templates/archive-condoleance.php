@@ -20,8 +20,9 @@ $archive_title = is_search()
     ? sprintf(__('Search Results for: %s', 'condoleance-register'), get_search_query())
     : (get_option('condoleance_archive_title') ?: __('Condoleance Register', 'condoleance-register'));
 
-// Banner image: Customizer > Header Image (falls back to the theme default when empty)
-$archive_image = get_header_image();
+// Banner image: Featured Image of the page chosen in Condoleance settings
+$banner_page   = (int) get_option('condoleance_archive_banner_page', 0);
+$archive_image = $banner_page ? get_the_post_thumbnail_url($banner_page, 'full') : '';
 
 get_template_part('template-parts/hero-banner', null, [
     'title' => $archive_title,
